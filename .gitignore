@@ -41,3 +41,17 @@ __pycache__/
 # stop: a third directory starts compiling objects and the dirt comes back with
 # nobody told. Raised by @OffgridwithJD.
 *.d
+
+# The symlink a Nix build leaves at its invocation directory, now that nix/
+# makes the repo root one of those directories: `nix-build nix` writes
+# ./result, and `nixos-rebuild build` run from here writes one too. It is a
+# gcroot into /nix/store, so it is dirt that also pins a closure.
+#
+# ANCHORED, unlike *.d above, because Nix only ever writes it at the directory
+# the command was run from; an unanchored pattern would also hide a src/result
+# or test/result somebody adds. `result-*` is the form `nix build -o` and
+# multi-output builds use.
+#
+# `results/` near the top is a different thing: pg_regress' output directory.
+/result
+/result-*
